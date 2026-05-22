@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>git-sweep — Clean up stale git branches</title>
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --accent: #58a6ff; --green: #3fb950; --red: #f85149; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+  header { text-align: center; padding: 4rem 0 2rem; }
+  h1 { font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.5rem; color: var(--muted); font-weight: 400; margin-bottom: 1.5rem; }
+  .badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; margin: 0.2rem; }
+  .badge-free { background: #1a3a2a; color: var(--green); border: 1px solid #2d5a3d; }
+  .badge-pro { background: #2a1a3a; color: #bc8cff; border: 1px solid #4a3a6a; }
+  .terminal { background: #0a0e14; border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.9rem; overflow-x: auto; margin: 1.5rem 0; }
+  .terminal .prompt { color: var(--green); }
+  .terminal .cmd { color: var(--accent); }
+  .terminal .dim { color: var(--muted); }
+  .btn { display: inline-block; padding: 0.8rem 2rem; border-radius: 8px; font-size: 1.1rem; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+  .btn-primary { background: #238636; color: #fff; border: 1px solid #2ea043; }
+  .btn-primary:hover { background: #2ea043; }
+  .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn-outline:hover { background: rgba(88,166,255,0.1); }
+  .btn-ko-fi { background: #ff5e5b; color: #fff; border: 1px solid #ff7b79; }
+  .btn-ko-fi:hover { background: #ff7b79; }
+  .cta { text-align: center; margin: 3rem 0; }
+  .cta .btn { margin: 0.5rem; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin: 3rem 0; }
+  .feature { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+  .feature h3 { color: var(--accent); margin-bottom: 0.5rem; }
+  .feature p { color: var(--muted); font-size: 0.95rem; }
+  .install-box { text-align: center; margin: 2rem 0; }
+  .install-box code { background: #1a1f2b; padding: 0.8rem 1.5rem; border-radius: 8px; font-size: 1.1rem; border: 1px solid var(--border); display: inline-block; }
+  .pro-section { background: linear-gradient(135deg, #1a1030, #0d1525); border: 1px solid #4a3a6a; border-radius: 12px; padding: 2rem; margin: 3rem 0; text-align: center; }
+  .pro-section h2 { color: #bc8cff; margin-bottom: 1rem; }
+  .pro-features { text-align: left; display: inline-block; margin: 1.5rem 0; }
+  .pro-features li { margin: 0.5rem 0; color: var(--text); }
+  .pro-features li::before { content: "✦ "; color: #bc8cff; }
+  footer { text-align: center; color: var(--muted); padding: 2rem 0; font-size: 0.85rem; }
+  @media (max-width: 600px) { h1 { font-size: 2rem; } .container { padding: 1rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🧹 git-sweep</h1>
+    <h2>Sweep away stale git branches with one command</h2>
+    <span class="badge badge-free">Free & Open Source</span>
+    <span class="badge badge-pro">Pro Available</span>
+  </header>
+
+  <div class="install-box">
+    <code>npx git-sweep</code>
+    <p style="color:var(--muted);margin-top:0.5rem;">No install needed. Works anywhere.</p>
+  </div>
+
+  <div class="terminal">
+    <p><span class="prompt">$</span> <span class="cmd">git-sweep</span></p>
+    <p>&nbsp;</p>
+    <p><span class="dim">🔍  Scanning branches...</span></p>
+    <p>&nbsp;</p>
+    <p><span class="dim">📋  Found 4 merged branches safe to delete:</span></p>
+    <p><span class="dim">    ──  fix/login-bug</span></p>
+    <p><span class="dim">    ──  feature/dark-mode</span></p>
+    <p><span class="dim">    ──  chore/update-deps</span></p>
+    <p><span class="dim">    ──  wip/refactor-api</span></p>
+    <p>&nbsp;</p>
+    <p><span class="dim">💡  Run "git-sweep --clean" to delete these 4 branches.</span></p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <h3>🔒 Safe by Default</h3>
+      <p>Never deletes without confirmation. Skips main, master, develop, staging, and your current branch.</p>
+    </div>
+    <div class="feature">
+      <h3>⚡ Zero Dependencies</h3>
+      <p>Uses only Node.js built-ins. No npm install, no bloat. Runs on any machine with Node 16+.</p>
+    </div>
+    <div class="feature">
+      <h3>🌐 Remote Aware</h3>
+      <p>Optionally prune remote-tracking branches with <code>--remote</code>. Keep your local and origin in sync.</p>
+    </div>
+    <div class="feature">
+      <h3>🎨 Beautiful Output</h3>
+      <p>Clean, readable terminal output with emoji indicators. Know exactly what's happening.</p>
+    </div>
+  </div>
+
+  <div class="pro-section">
+    <h2>🚀 git-sweep Pro — $5</h2>
+    <p style="color:var(--muted);">One-time purchase. Lifetime access.</p>
+    <ul class="pro-features">
+      <li>Auto-sweep on schedule (daily/weekly cron)</li>
+      <li>Custom branch protection rules (.sweeprc config)</li>
+      <li>Multi-repo sweep (clean all your projects at once)</li>
+      <li>GitHub Actions CI integration template</li>
+      <li>Priority support & feature requests</li>
+    </ul>
+    <div style="margin-top:1.5rem;">
+      <a href="https://ko-fi.com/hongzhongfei/shop" class="btn btn-primary">Get Pro — $5</a>
+    </div>
+  </div>
+
+  <div class="cta">
+    <a href="https://github.com/hongzhongfei/git-sweep" class="btn btn-outline">⭐ Star on GitHub</a>
+    <a href="https://ko-fi.com/hongzhongfei" class="btn btn-ko-fi">☕ Buy me a coffee</a>
+  </div>
+
+  <footer>
+    <p>MIT License · Made with ❤️ for developers who hate branch clutter</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "git-sweep",
+  "version": "1.0.0",
+  "description": "Sweep away stale git branches with one command",
+  "bin": {
+    "git-sweep": "./bin/git-sweep.js"
+  },
+  "files": [
+    "bin/"
+  ],
+  "keywords": [
+    "git",
+    "branch",
+    "cleanup",
+    "cli",
+    "productivity"
+  ],
+  "license": "MIT",
+  "repository": "github:hongzhongfei/git-sweep",
+  "engines": {
+    "node": ">=16"
+  }
+}
