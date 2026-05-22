@@ -50,7 +50,7 @@ const safe = merged.filter(b => !protected.includes(b));
 
 if (safe.length === 0) {
   console.log('✨  No merged branches to clean. Repo is tidy!');
-  console.log('💛  Like git-sweep? Star: https://github.com/hongzhongfei/git-sweep\n');
+  console.log('💛  Like git-sweep? Star: https://github.com/wlwdada/git-sweep\n');
   process.exit(0);
 }
 
@@ -75,7 +75,7 @@ if (clean) {
   }
 } else {
   console.log(`\n💡  Run "git-sweep --clean" to delete these ${safe.length} branches.`);
-  console.log(`💛  Like git-sweep? Star: https://github.com/hongzhongfei/git-sweep\n`);
+  console.log(`💛  Like git-sweep? Star: https://github.com/wlwdada/git-sweep\n`);
 }
 
 function deleteBranches(branches) {
@@ -99,6 +99,6 @@ function deleteBranches(branches) {
   }
 
   console.log(`\n🎉  Done! ${deleted} branch${deleted !== 1 ? 'es' : ''} deleted. Repo is clean.`);
-  console.log(`\n💛  Like git-sweep? Star the repo: https://github.com/hongzhongfei/git-sweep`);
-  console.log(`☕  Support development: https://ko-fi.com/hongzhongfei\n`);
+  console.log(`\n💛  Like git-sweep? Star the repo: https://github.com/wlwdada/git-sweep`);
+  console.log(`☕  Support development: https://ko-fi.com/wlwdada\n`);
 }

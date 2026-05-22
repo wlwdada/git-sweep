@@ -16,7 +16,7 @@
     "productivity"
   ],
   "license": "MIT",
-  "repository": "github:hongzhongfei/git-sweep",
+  "repository": "github:wlwdada/git-sweep",
   "engines": {
     "node": ">=16"
   }

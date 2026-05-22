@@ -7,8 +7,8 @@ Every developer accumulates dozens of merged, forgotten branches. `git-sweep` cl
 <p align="center">
   <img src="https://img.shields.io/npm/v/git-sweep" alt="npm">
   <img src="https://img.shields.io/npm/dt/git-sweep" alt="downloads">
-  <img src="https://img.shields.io/github/stars/hongzhongfei/git-sweep" alt="stars">
-  <img src="https://img.shields.io/github/license/hongzhongfei/git-sweep" alt="license">
+  <img src="https://img.shields.io/github/stars/wlwdada/git-sweep" alt="stars">
+  <img src="https://img.shields.io/github/license/wlwdada/git-sweep" alt="license">
 </p>
 
 ## Quick Start
@@ -72,11 +72,11 @@ $ git-sweep
 If `git-sweep` saves you time, consider supporting its development:
 
 <p align="center">
-  <a href="https://ko-fi.com/hongzhongfei">
+  <a href="https://ko-fi.com/wlwdada">
     <img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-ff5e5b?logo=ko-fi&style=for-the-badge" alt="Ko-fi">
   </a>
   &nbsp;
-  <a href="https://github.com/sponsors/hongzhongfei">
+  <a href="https://github.com/sponsors/wlwdada">
     <img src="https://img.shields.io/badge/GitHub-Sponsor-ea4aaa?logo=github&style=for-the-badge" alt="GitHub Sponsors">
   </a>
 </p>
